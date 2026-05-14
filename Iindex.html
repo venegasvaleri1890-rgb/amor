@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Para El Amor De Mi Vida ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff7eb3, #ff758c, #ffb199);
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 25px;
+      width: 380px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
+      animation: aparecer 2s ease;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 25px;
+      border: none;
+      border-radius: 15px;
+      background: white;
+      color: #ff4f81;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      background: #ffe4ee;
+    }
+
+    .heart {
+      position: absolute;
+      color: white;
+      font-size: 20px;
+      animation: subir 6s linear infinite;
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(-100px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Para Ti Mi Amor ❤️</h1>
+
+    <p>
+      No sé cómo pasó, pero llegaste a mi vida y todo empezó a sentirse más bonito.
+      <br><br>
+
+      Gracias por cada abrazo, cada palabra linda y cada momento que haces especial.
+      <br><br>
+
+      Si tuviera que elegir de nuevo, te elegiría a ti una y mil veces más.
+      <br><br>
+
+      Te amo muchísimo 💖
+    </p>
+
+    <button onclick="mostrarMensaje()">
+      Toca aquí ❤️
+    </button>
+  </div>
+
+  <script>
+
+    function mostrarMensaje() {
+      alert("Eres mi lugar favorito en el mundo 💕");
+    }
+
+    function crearCorazon() {
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(crearCorazon, 300);
+
+  </script>
+
+</body>
+
+</html>
